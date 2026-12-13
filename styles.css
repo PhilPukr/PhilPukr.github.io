@@ -222,25 +222,34 @@ button {
 
 .brand-name-wrap {
   position: relative;
-  display: inline-flex;
+  display: inline-block;
   overflow: hidden;
-  height: 1.35em;
+  height: 22px;
+  line-height: 22px;
 }
 
 .brand-name-track {
   display: flex;
   flex-direction: column;
+  transform: translateY(0);
   transition: transform 0.45s var(--ease-expo);
 }
 
 .brand-mark:hover .brand-name-track {
-  transform: translateY(-50%);
+  transform: translateY(-22px);
 }
 
 .brand-name-track span {
-  height: 1.35em;
-  line-height: 1.35em;
+  display: block;
+  height: 22px;
+  line-height: 22px;
   white-space: nowrap;
+}
+
+.top-nav-right {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.8vw, 36px);
 }
 
 .top-nav-links {
@@ -248,6 +257,36 @@ button {
   align-items: center;
   gap: clamp(20px, 3vw, 40px);
   list-style: none;
+}
+
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 242, 237, 0.18);
+  background: rgba(255, 255, 255, 0.04);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+.lang-btn {
+  padding: 4px 9px;
+  border-radius: 999px;
+  color: rgba(244, 242, 237, 0.65);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.lang-btn.is-active {
+  background: var(--ink-on-dark);
+  color: var(--bg-dark);
+  font-weight: 600;
+}
+
+.lang-btn:hover:not(.is-active) {
+  color: var(--ink-on-dark);
 }
 
 .nav-link {

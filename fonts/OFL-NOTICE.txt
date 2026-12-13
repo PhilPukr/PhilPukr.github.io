@@ -1,0 +1,9 @@
+Open-Source Font License Notice (SIL Open Font License 1.1)
+
+This website self-hosts the following open-source typefaces, both licensed under
+the SIL Open Font License 1.1 (free for personal and commercial web use):
+
+1. Plus Jakarta Sans — Copyright (c) 2020-2024 Tokotype Foundry (https://github.com/tokotype/PlusJakartaSans)
+2. JetBrains Mono — Copyright (c) 2020-2024 JetBrains s.r.o. (https://github.com/JetBrains/JetBrainsMono)
+
+Full license text: https://openfontlicense.org/
