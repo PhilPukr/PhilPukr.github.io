@@ -216,9 +216,9 @@
         const cosX = Math.cos(rotX);
         const sinX = Math.sin(rotX);
 
-        const radius = Math.min(width, height) * (width < 640 ? 0.34 : 0.31);
-        const cx = width * 0.5 + smoothX * 14;
-        const cy = height * 0.44 + smoothY * 10;
+        const radius = Math.min(width, height) * (width < 640 ? 0.31 : 0.275);
+        const cx = width * (width < 900 ? 0.5 : 0.455) + smoothX * 14;
+        const cy = height * 0.42 + smoothY * 10;
 
         // Soft volumetric core halo behind sculpture
         const halo = ctx.createRadialGradient(cx, cy, radius * 0.1, cx, cy, radius * 1.45);

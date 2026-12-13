@@ -630,7 +630,7 @@ button {
   z-index: 10;
   width: 100%;
   overflow: hidden;
-  padding: 6px 0 clamp(20px, 3.4vh, 42px);
+  padding: 6px 0 clamp(26px, 4.4vh, 48px);
   user-select: none;
 }
 
@@ -641,10 +641,10 @@ button {
 }
 
 .hero-name-item {
-  font-size: clamp(74px, 13.8vw, 210px);
+  font-size: clamp(68px, 12.6vw, 196px);
   font-weight: 500;
   letter-spacing: -0.045em;
-  line-height: 0.96;
+  line-height: 1.06;
   white-space: nowrap;
   padding-right: 0.24em;
   color: var(--ink-on-dark);
