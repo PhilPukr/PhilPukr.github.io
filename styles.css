@@ -1062,9 +1062,48 @@ button {
 
 .timeline-desc {
   font-size: 15px;
-  line-height: 1.6;
+  line-height: 1.58;
   color: var(--ink-on-light-muted);
   margin-top: 8px;
+}
+
+.tool-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.tool-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: var(--bg-light-card);
+  border: 1px solid var(--border-light);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-on-light);
+  transition: border-color 0.2s ease, transform 0.2s var(--ease-smooth), color 0.2s ease;
+}
+
+.tool-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.tool-chip svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.78;
+  flex-shrink: 0;
 }
 
 /* ==========================================================================
