@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phil Pukropski · KI-Workflows, Web &amp; Software Engineering</title>
+  <meta
+    name="description"
+    content="Phil Pukropski in München: KI-Workflows, Prozess-Automatisierung, moderne Web-Auftritte und individuelles Software Engineering."
+  />
+  <meta property="og:title" content="Phil Pukropski · KI-Workflows, Web &amp; Software Engineering" />
+  <meta
+    property="og:description"
+    content="Pragmatische KI-Workflows, individuelle Software und schnelle Web-Systeme aus München."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://philpukr.github.io/" />
+  <meta name="theme-color" content="#141618" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preload" href="fonts/PlusJakartaSans-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ultra-Fast Curtain Preloader (< 0.85s) -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-word">
+      <span class="preloader-dot"></span>
+      <span id="preloaderWord">Servus</span>
+    </div>
+  </div>
+
+  <!-- Subtle Top Scroll Progress Line -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Floating Magnetic Corner Menu Button (appears on scroll) -->
+  <button
+    type="button"
+    class="floating-menu-btn magnetic"
+    id="floatingMenuBtn"
+    aria-label="Menü öffnen"
+    aria-expanded="false"
+    aria-controls="navDrawer"
+  >
+    <span class="burger-lines" aria-hidden="true">
+      <span></span>
+      <span></span>
+    </span>
+  </button>
+
+  <!-- Slide-Over Dark Navigation Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside class="nav-drawer" id="navDrawer" aria-label="Hauptnavigation">
+    <div>
+      <div class="drawer-label">Navigation</div>
+      <ul class="drawer-links">
+        <li><a href="#top" data-drawer-link>Start</a></li>
+        <li><a href="#leistungen" data-drawer-link>Leistungen</a></li>
+        <li><a href="#profil" data-drawer-link>Profil</a></li>
+        <li><a href="#kontakt" data-drawer-link>Kontakt</a></li>
+      </ul>
+    </div>
+    <div class="drawer-footer">
+      <div class="meta-col-label">Direkt</div>
+      <div class="drawer-socials">
+        <a href="mailto:phil.pukropski@gmail.com">E-Mail</a>
+        <a href="https://github.com/PhilPukr" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <button type="button" data-open-legal="impressum">Impressum</button>
+        <button type="button" data-open-legal="datenschutz">Datenschutz</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ====================================================================
+       HERO STAGE
+       ==================================================================== -->
+  <header class="hero" id="top">
+    <nav class="top-nav" aria-label="Kopfbereich-Navigation">
+      <a href="#top" class="brand-mark" aria-label="Phil Pukropski Startseite">
+        <span class="brand-copy" aria-hidden="true">©</span>
+        <span class="brand-name-wrap">
+          <span class="brand-name-track">
+            <span>Code by Phil</span>
+            <span>Phil Pukropski</span>
+          </span>
+        </span>
+      </a>
+
+      <ul class="top-nav-links">
+        <li><a href="#leistungen" class="nav-link">Leistungen</a></li>
+        <li><a href="#profil" class="nav-link">Profil</a></li>
+        <li><a href="#kontakt" class="nav-link">Kontakt</a></li>
+      </ul>
+
+      <button type="button" class="mobile-menu-trigger" id="mobileMenuTrigger" aria-label="Menü öffnen">
+        Menü
+      </button>
+    </nav>
+
+    <!-- 60 FPS Sculptural 3D-Projected Wireframe Centerpiece -->
+    <canvas id="heroCanvas" aria-hidden="true"></canvas>
+
+    <!-- Optional Portrait Upgrade: lege assets/portrait.png ab & entferne is-hidden -->
+    <div class="hero-portrait-slot is-hidden" id="heroPortraitSlot" aria-hidden="true">
+      <img src="assets/portrait.png" alt="Porträt von Phil Pukropski" />
+    </div>
+
+    <!-- Middle Stage: Location Pill Left + Role Statement Right -->
+    <div class="hero-middle">
+      <div class="location-capsule" aria-label="Standort München, Deutschland">
+        <div class="location-text">
+          Standort München
+          <span>48.1351° N · DE</span>
+        </div>
+        <div class="globe-badge" aria-hidden="true">
+          <svg class="globe-svg" viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+            <circle cx="12" cy="12" r="9.5"></circle>
+            <ellipse cx="12" cy="12" rx="4.2" ry="9.5"></ellipse>
+            <line x1="2.5" y1="12" x2="21.5" y2="12"></line>
+            <path d="M4.2 7.5h15.6M4.2 16.5h15.6"></path>
+          </svg>
+        </div>
+      </div>
+
+      <div class="hero-role">
+        <span class="hero-role-arrow" aria-hidden="true">↘</span>
+        <h1>KI-Workflows, Web &amp; Software Engineering</h1>
+        <p>Pragmatische Systeme und moderne digitale Auftritte, entwickelt in München.</p>
+      </div>
+    </div>
+
+    <!-- Giant Kinetic Name Marquee -->
+    <div class="hero-marquee-wrap" aria-hidden="true">
+      <div class="hero-marquee-track" id="marqueeTrack">
+        <span class="hero-name-item">Phil Pukropski<span class="hero-name-sep">/</span></span>
+        <span class="hero-name-item">Phil Pukropski<span class="hero-name-sep">/</span></span>
+        <span class="hero-name-item">Phil Pukropski<span class="hero-name-sep">/</span></span>
+        <span class="hero-name-item">Phil Pukropski<span class="hero-name-sep">/</span></span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         EDITORIAL STATEMENT + MAGNETIC CTA
+         ==================================================================== -->
+    <section class="intro-section" aria-label="Vorstellung">
+      <div class="container">
+        <div class="intro-grid">
+          <p class="intro-headline reveal">
+            Ich entwickle intelligente KI-Workflows, individuelle Software und schnelle Web-Auftritte für Menschen und Unternehmen, die nicht stehen bleiben.
+          </p>
+
+          <div class="intro-side reveal">
+            <p class="intro-copy">
+              Die Verbindung aus fundierter Informatik, modernem Produktdesign und sauberer Automatisierung sorgt für Systeme, die spürbar Zeit sparen, klar bedienbar bleiben und ohne Ballast laufen.
+            </p>
+            <a href="#profil" class="magnetic-circle magnetic" id="introCtaBtn">
+              <span class="magnetic-circle-label">Über mich</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         LEISTUNGEN & FOKUSFELDER (Klare Inline-Aufklappzeilen, kein verwirrendes Overlay)
+         ==================================================================== -->
+    <section class="work-section" id="leistungen" aria-labelledby="leistungenHeading">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-kicker" id="leistungenHeading">Was ich baue · 04 Schwerpunkte</h2>
+          <span class="section-hint">Zeile anklicken für Details</span>
+        </div>
+
+        <div class="capability-list" id="capabilityList">
+          <!-- 01 -->
+          <article class="capability-item is-open reveal">
+            <button type="button" class="capability-trigger" aria-expanded="true">
+              <span class="cap-num">01</span>
+              <span class="cap-title">KI-Workflows &amp; Automatisierung</span>
+              <span class="cap-tag">Prozesse &amp; LLMs</span>
+              <span class="cap-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="capability-panel">
+              <div class="capability-panel-inner">
+                <div class="capability-detail-grid">
+                  <p class="capability-desc">
+                    Wiederkehrende Routineaufgaben sauber automatisieren statt blindes KI-Raten. Ich verbinde deterministische Prüfregeln mit gezielten lokalen oder EU-basierten Sprachmodellen, sodass Eingaben zuverlässig validiert und in bestehende Abläufe übergeben werden.
+                  </p>
+                  <div class="capability-meta">
+                    <div class="stack-tags">
+                      <span class="stack-tag">Python &amp; FastAPI</span>
+                      <span class="stack-tag">Lokale LLMs / EU-Cloud</span>
+                      <span class="stack-tag">Human-in-the-Loop</span>
+                      <span class="stack-tag">DSGVO-konform</span>
+                    </div>
+                    <a href="#kontakt" class="inline-cta">Unverbindlich anfragen →</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02 -->
+          <article class="capability-item reveal">
+            <button type="button" class="capability-trigger" aria-expanded="false">
+              <span class="cap-num">02</span>
+              <span class="cap-title">Web-Auftritte &amp; Interfaces</span>
+              <span class="cap-tag">Design &amp; Code</span>
+              <span class="cap-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="capability-panel">
+              <div class="capability-panel-inner">
+                <div class="capability-detail-grid">
+                  <p class="capability-desc">
+                    Klare, extrem schnelle Websites und interaktive Web-Oberflächen ohne Baukasten-Bloat. Maßgeschneiderte Typografie, flüssige 60-FPS-Interaktionen und saubere mobile Darstellung, die Vertrauen schafft und Professionalität sofort sichtbar macht.
+                  </p>
+                  <div class="capability-meta">
+                    <div class="stack-tags">
+                      <span class="stack-tag">HTML / CSS / TypeScript</span>
+                      <span class="stack-tag">60 FPS Performance</span>
+                      <span class="stack-tag">Responsive UI</span>
+                      <span class="stack-tag">SEO-Fundament</span>
+                    </div>
+                    <a href="#kontakt" class="inline-cta">Website besprechen →</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03 -->
+          <article class="capability-item reveal">
+            <button type="button" class="capability-trigger" aria-expanded="false">
+              <span class="cap-num">03</span>
+              <span class="cap-title">Dokumenten- &amp; Daten-Pipelines</span>
+              <span class="cap-tag">PDF · XML · OCR</span>
+              <span class="cap-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="capability-panel">
+              <div class="capability-panel-inner">
+                <div class="capability-detail-grid">
+                  <p class="capability-desc">
+                    Strukturierte Verarbeitung von PDFs, Scans, E-Rechnungen (ZUGFeRD / XRechnung) und E-Mail-Anhängen. Inklusive mathematischer Plausibilitätsprüfung, übersichtlicher Prüfmaske für den Menschen und sauberem XML- oder JSON-Export.
+                  </p>
+                  <div class="capability-meta">
+                    <div class="stack-tags">
+                      <span class="stack-tag">ZUGFeRD / XML</span>
+                      <span class="stack-tag">OCR &amp; Vision</span>
+                      <span class="stack-tag">SharePoint &amp; Power Automate</span>
+                      <span class="stack-tag">Validierung</span>
+                    </div>
+                    <a href="#kontakt" class="inline-cta">Workflow skizzieren →</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04 -->
+          <article class="capability-item reveal">
+            <button type="button" class="capability-trigger" aria-expanded="false">
+              <span class="cap-num">04</span>
+              <span class="cap-title">Individuelle Software &amp; APIs</span>
+              <span class="cap-tag">Full-Stack &amp; Prototypen</span>
+              <span class="cap-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="capability-panel">
+              <div class="capability-panel-inner">
+                <div class="capability-detail-grid">
+                  <p class="capability-desc">
+                    Von schnellen, vorzeigbaren Funktionsprototypen bis zu schlanken internen Tools und Schnittstellen zwischen bestehenden Systemen. Pragmatisch geplant, transparent dokumentiert und auf direkte Nutzbarkeit im Alltag optimiert.
+                  </p>
+                  <div class="capability-meta">
+                    <div class="stack-tags">
+                      <span class="stack-tag">REST APIs &amp; Webhooks</span>
+                      <span class="stack-tag">Rapid Prototyping</span>
+                      <span class="stack-tag">Git &amp; Automated Tests</span>
+                      <span class="stack-tag">Wartbarer Code</span>
+                    </div>
+                    <a href="#kontakt" class="inline-cta">Idee austauschen →</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PROFIL, PRINZIPIEN & LEBENSLAUF-ADD-ON
+         ==================================================================== -->
+    <section class="profile-section" id="profil" aria-labelledby="profilHeading">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-kicker" id="profilHeading">Profil &amp; Werdegang</h2>
+          <span class="section-hint">München, Deutschland</span>
+        </div>
+
+        <div class="profile-layout">
+          <div class="reveal">
+            <h3 class="profile-heading">Hey, ich bin Phil.</h3>
+            <p class="profile-bio">
+              Ich studiere dual Informatik in München und baue neben Studium und Konzern-Praxis praxisnahe KI-Workflows, Automatisierungen und moderne Web-Systeme. Mich reizt alles, was echte Reibung aus dem Alltag nimmt und sich dabei technisch wie gestalterisch sauber anfühlt.
+            </p>
+            <p class="profile-bio">
+              Abseits vom Bildschirm bin ich draußen unterwegs: Snowboarden in den Bergen, Skaten, Kraftsport und neue Orte entdecken.
+            </p>
+
+            <div class="principles-list">
+              <div class="principle-row">
+                <span class="mono">01</span>
+                <div><strong>Erst verstehen, dann coden.</strong> <span>Ein kurzer Abgleich spart Wochen an der falschen Stelle.</span></div>
+              </div>
+              <div class="principle-row">
+                <span class="mono">02</span>
+                <div><strong>Datenschutz als Basis.</strong> <span>Lokal oder EU-gehostet, sauber getrennt von sensiblen Portalen.</span></div>
+              </div>
+              <div class="principle-row">
+                <span class="mono">03</span>
+                <div><strong>Schnell sichtbar.</strong> <span>Lieber früh ein echter Funktionsprototyp statt 40 Folien Theorie.</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline reveal" aria-label="Stationen">
+            <div class="timeline-entry">
+              <div class="timeline-period">Aktuell</div>
+              <div>
+                <div class="timeline-role">KI-Workflows, Automatisierung &amp; Web-Entwicklung</div>
+                <div class="timeline-org">Eigene Projekte · München</div>
+                <p class="timeline-desc">
+                  Konzeption und Umsetzung schlanker KI-Pipelines, Prüfmasken und moderner Web-Auftritte mit Fokus auf hohe Verlässlichkeit, kurze Durchlaufzeiten und klares Interface-Design.
+                </p>
+              </div>
+            </div>
+
+            <div class="timeline-entry">
+              <div class="timeline-period">Seit 2025</div>
+              <div>
+                <div class="timeline-role">Duales Studium Informatik (B.Sc.)</div>
+                <div class="timeline-org">Hochschule München &amp; Automotive-Konzernpraxis</div>
+                <p class="timeline-desc">
+                  Verbindung aus theoretischem Informatik-Fundament (Software Engineering, Netzwerke, Algorithmen) und direkter Praxis in modernen IT- und KI-gestützten Unternehmensprojekten.
+                </p>
+              </div>
+            </div>
+
+            <div class="timeline-entry">
+              <div class="timeline-period">Tech-Stack</div>
+              <div>
+                <div class="timeline-role">Werkzeuge im täglichen Einsatz</div>
+                <div class="timeline-org">Pragmatisch statt Hype</div>
+                <p class="timeline-desc">
+                  Python, FastAPI, JavaScript / TypeScript, HTML5 / CSS3, lokale Open-Source-Modelle (Ollama), Microsoft 365 / Azure EU, Git, automatisierte Tests und API-Integrationen.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Curved Architectural Sweep into Dark Footer -->
+  <div class="footer-arc-wrap" aria-hidden="true">
+    <svg class="footer-arc" viewBox="0 0 1440 96" preserveAspectRatio="none">
+      <path d="M0,0 L1440,0 L1440,12 Q720,104 0,12 Z" fill="#f6f5f1"></path>
+    </svg>
+  </div>
+
+  <!-- ====================================================================
+       CINEMATIC DARK FOOTER & DIRECT CONTACT
+       ==================================================================== -->
+  <footer class="site-footer" id="kontakt">
+    <div class="container">
+      <div class="footer-top reveal">
+        <div class="footer-eyebrow">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Offen für ausgewählte Projekte &amp; Austausch</span>
+        </div>
+        <h2 class="footer-headline">Lass uns zusammenarbeiten.</h2>
+
+        <div class="footer-cta-row">
+          <div class="contact-pills">
+            <a href="mailto:phil.pukropski@gmail.com" class="pill-action magnetic" id="emailMailtoBtn">
+              <span>phil.pukropski@gmail.com</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <button type="button" class="pill-action" id="copyEmailBtn" data-email="phil.pukropski@gmail.com">
+              <span>E-Mail kopieren</span>
+              <span class="copy-feedback" id="copyFeedback">1 Klick</span>
+            </button>
+          </div>
+
+          <a href="mailto:phil.pukropski@gmail.com?subject=Projektanfrage%20%C3%BCber%20Website" class="magnetic-circle magnetic-circle--accent magnetic" id="footerCircleBtn">
+            <span class="magnetic-circle-label">Nachricht senden</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-meta-group">
+          <div>
+            <div class="meta-col-label">Version</div>
+            <div class="meta-col-value">2026 © Phil Pukropski</div>
+          </div>
+          <div>
+            <div class="meta-col-label">Ortszeit München</div>
+            <div class="meta-col-value mono" id="munichTime">--:-- MEZ</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="meta-col-label">Links &amp; Rechtliches</div>
+          <div class="footer-links-row">
+            <a href="https://github.com/PhilPukr" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <button type="button" data-open-legal="impressum">Impressum</button>
+            <button type="button" data-open-legal="datenschutz">Datenschutz</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====================================================================
+       LEGAL MODAL: IMPRESSUM & DATENSCHUTZ
+       ==================================================================== -->
+  <div class="legal-backdrop" id="legalBackdrop" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle" aria-hidden="true">
+    <div class="legal-modal">
+      <div class="legal-modal-head">
+        <h3 id="legalModalTitle">Impressum</h3>
+        <button type="button" class="modal-close-btn" id="legalCloseBtn" aria-label="Dialog schließen">✕</button>
+      </div>
+      <div class="legal-body" id="legalModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Clean Copy Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite">E-Mail-Adresse kopiert</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
