@@ -81,7 +81,7 @@
       t1_org: "Independent Projects · Munich",
       t1_desc:
         "AI workflows, voice agents, web experiences, and custom software from rapid prototype to production.",
-      t2_period: "Since 2025",
+      t2_period: "Since 2024",
       t2_role: "Dual B.Sc. Computer Science",
       t2_org: "HM Munich & Automotive Enterprise Practice",
       t2_desc:
@@ -162,7 +162,7 @@
       t1_org: "Eigene Projekte · München",
       t1_desc:
         "KI-Workflows, Voice Agents, Web-Auftritte und individuelle Software vom Prototyp bis zum Produktivbetrieb.",
-      t2_period: "Seit 2025",
+      t2_period: "Seit 2024",
       t2_role: "Duales Studium Informatik (B.Sc.)",
       t2_org: "HM München & Automotive-Konzernpraxis",
       t2_desc:
